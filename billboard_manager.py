@@ -7,9 +7,9 @@ class BillboardManager:
     def __init__(self):
         self.session = CachedSession("bs4-cache")
 
-    def search_top_100(self, year):
-        res = self.session.get(f"{BAKEBOARD_ULR}/{year}/")
+    def search_top_100(self, date):
+        res = self.session.get(f"{BAKEBOARD_ULR}/{date}/")
         content = res.text
         soup = BeautifulSoup(content, "html.parser")
-        musics = [music.text for music in soup.find_all(name="h3", class_="chart-entry__title")]
-        return musics
+        tracks = [track.text for track in soup.find_all(name="h3", class_="chart-entry__title")]
+        return tracks
